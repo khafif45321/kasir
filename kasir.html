@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Aplikasi Kasir Sederhana</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f4f4f4;
+}
+
+.container {
+    width: 800px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+h1 {
+    text-align: center;
+}
+
+button {
+    padding: 10px;
+    margin: 5px;
+    background: green;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: darkgreen;
+}
+
+table {
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: collapse;
+}
+
+table, th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>🛒 Aplikasi Kasir</h1>
+
+    <div class="produk">
+        <h2>Daftar Produk</h2>
+        <button onclick="tambahKeranjang('Laptop', 5000000)">Laptop - 5.000.000</button>
+        <button onclick="tambahKeranjang('Mouse', 50000)">Mouse - 50.000</button>
+        <button onclick="tambahKeranjang('Keyboard', 150000)">Keyboard - 150.000</button>
+    </div>
+
+    <div class="keranjang">
+        <h2>Keranjang</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Produk</th>
+                    <th>Harga</th>
+                    <th>Jumlah</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody id="isiKeranjang"></tbody>
+        </table>
+
+        <h3>Total Bayar: Rp <span id="totalBayar">0</span></h3>
+        <button onclick="bayar()">Bayar</button>
+        <button onclick="reset()">Reset</button>
+    </div>
+</div>
+
+<script>
+let keranjang = [];
+let totalBayar = 0;
+
+function tambahKeranjang(nama, harga) {
+    let item = keranjang.find(p => p.nama === nama);
+    
+    if(item) {
+        item.jumlah++;
+        item.total = item.jumlah * item.harga;
+    } else {
+        keranjang.push({
+            nama: nama,
+            harga: harga,
+            jumlah: 1,
+            total: harga
+        });
+    }
+
+    tampilkanKeranjang();
+}
+
+function tampilkanKeranjang() {
+    let isi = document.getElementById("isiKeranjang");
+    isi.innerHTML = "";
+    totalBayar = 0;
+
+    keranjang.forEach(p => {
+        totalBayar += p.total;
+        isi.innerHTML += `
+            <tr>
+                <td>${p.nama}</td>
+                <td>Rp ${p.harga}</td>
+                <td>${p.jumlah}</td>
+                <td>Rp ${p.total}</td>
+            </tr>
+        `;
+    });
+
+    document.getElementById("totalBayar").innerText = totalBayar;
+}
+
+function bayar() {
+    alert("Total Bayar: Rp " + totalBayar);
+}
+
+function reset() {
+    keranjang = [];
+    tampilkanKeranjang();
+}
+</script>
+
+</body>
+</html>
